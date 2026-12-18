@@ -8,19 +8,50 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px 20px 40px;
-      background: #ffffff;
+      padding: 28px 16px 40px;
+      min-height: 100vh;
+      background: #2F67C8;
       color: #222222;
       font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
       font-size: 20px;
       line-height: 1.5;
     }
-    main { max-width: 480px; margin: 0 auto; }
+    /* 파란 물감 배경: 스크롤해도 화면에 고정 (휴대폰에서도 동작하도록 별도 층으로 깔기) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: #2F67C8 url("background.webp") center / cover no-repeat;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 22px 26px;
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(11, 37, 69, 0.35);
+      border-top: 8px solid #2457C5;
+    }
     h1 {
       color: #0B2545;
       font-size: 30px;
-      margin: 0 0 24px;
+      margin: 0;
       text-align: center;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      margin: 6px 0 10px;
+      text-align: center;
+      font-size: 18px;
+      color: #4A5C7A;
+    }
+    .divider {
+      height: 4px;
+      width: 64px;
+      margin: 0 auto 8px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #0B2545, #2457C5, #7FA8E8);
     }
     label {
       display: block;
@@ -67,6 +98,8 @@
 <body>
   <main>
     <h1>나의 걷기 수첩</h1>
+    <p class="subtitle">오늘 걸은 만큼 적어 두세요</p>
+    <div class="divider" aria-hidden="true"></div>
 
     <form id="record-form" novalidate>
       <label for="date">날짜</label>
